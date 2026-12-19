@@ -979,6 +979,8 @@ body {
 .ww-soft { margin: 4px 0 0; font-size: 12.5px; line-height: 1.8; color: var(--ink-soft); }
 .clock-3 .cell { padding: 0 12px; }
 
+.script, .kicker, .latin, .clock .lbl { direction: ltr; unicode-bidi: isolate; }
+
 </style>
 </head>
 <body>
@@ -1382,6 +1384,24 @@ body {
   }
 })();
 
+</script>
+<script>
+/* keep Latin-only lines left-to-right inside the RTL page, so punctuation lands correctly */
+(function () {
+  var arabic = /[\u0600-\u06FF]/;
+  function sweep() {
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    var n;
+    while ((n = walker.nextNode())) {
+      var t = (n.textContent || '').trim();
+      if (!t || arabic.test(t) || t.length < 2) continue;
+      if (!/[A-Za-z]/.test(t)) continue;
+      var el = n.parentElement;
+      if (el && !el.getAttribute('dir')) { el.setAttribute('dir', 'ltr'); el.style.unicodeBidi = 'isolate'; }
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', sweep); else sweep();
+})();
 </script>
 </body>
 </html>
