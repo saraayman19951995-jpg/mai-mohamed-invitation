@@ -676,7 +676,7 @@ body {
 
 /* ---------- bands ---------- */
 .band {
-  padding: 46px 22px;
+  padding: 68px 26px;
   border-top: 1px solid rgba(176, 141, 87, .22);
   background:
     radial-gradient(90% 40% at 50% 0%, rgba(255, 255, 255, .55), rgba(255, 255, 255, 0) 70%),
@@ -689,24 +689,24 @@ body {
   text-align: center;
   font-family: 'Cormorant Garamond', serif;
   font-weight: 400;
-  font-size: 30px;
+  font-size: 27px;
   letter-spacing: .04em;
   color: var(--gold-2);
 }
 
 .sub {
-  margin: 6px 0 24px;
+  margin: 8px 0 34px;
   text-align: center;
   font-size: 14px;
   color: var(--ink-soft);
 }
 
 .card {
-  background: linear-gradient(180deg, #fffdf8, #fbf4e7);
-  border: 1px solid rgba(176, 141, 87, .38);
-  border-radius: 18px;
-  box-shadow: var(--shadow);
-  padding: 22px 20px;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 10px 2px;
 }
 
 /* blessing */
@@ -1125,52 +1125,8 @@ body {
       </div>
     </section>
 
-    <!-- RSVP -->
-    <section class="band rsvp">
-      <h2 class="script">RSVP</h2>
-      <p class="sub">تأكيد الحضور</p>
-      <form class="card form" id="rsvpForm" novalidate>
-        <label class="field">
-          <span>الاسم</span>
-          <input type="text" name="name" id="rsvpName" placeholder="اسمك الكريم" autocomplete="name" required>
-        </label>
-        <fieldset class="field">
-          <legend>هتحضر؟</legend>
-          <div class="seg" role="radiogroup" aria-label="هتحضر؟">
-            <button type="button" class="seg-btn is-on" data-v="نعم، هحضر">نعم</button>
-            <button type="button" class="seg-btn" data-v="لا، مش هقدر">لا</button>
-            <button type="button" class="seg-btn" data-v="لسه مش متأكد">مش متأكد</button>
-          </div>
-        </fieldset>
-        <div class="field">
-          <span>عدد المرافقين</span>
-          <div class="stepper">
-            <button type="button" id="minus" aria-label="أقل">−</button>
-            <output id="count">٠</output>
-            <button type="button" id="plus" aria-label="أكتر">+</button>
-          </div>
-        </div>
-        <label class="field">
-          <span>كلمة للعروسين <em>(اختياري)</em></span>
-          <textarea name="note" id="rsvpNote" rows="3" placeholder="اكتبلهم كلمة حلوة…"></textarea>
-        </label>
-        <button class="btn solid" type="submit" id="rsvpSubmit">إرسال التأكيد</button>
-        <p class="form-note" id="rsvpNote2" role="status" aria-live="polite"></p>
-      </form>
-    </section>
-
-    <!-- MESSAGE -->
-    <section class="band msg">
-      <p class="msg-kicker">رسالة محبة</p>
-      <div class="card love">
-        <div class="love-shape" aria-hidden="true"></div>
-        <p class="love-text">حضوركم يكتمل حكايتنا</p>
-        <p class="love-sign">مي ومحمد</p>
-      </div>
-      <p class="love-note">ابعتلنا كلمة حلوة، هنقراها كلها قبل الفرح.</p>
-      <button class="btn ghost" type="button" id="msgBtn">اكتب رسالة للعروسين</button>
-    </section>
-
+    
+    
     <!-- CLOSING -->
     <footer class="band close">
       <div class="seal-small" aria-hidden="true">
@@ -1359,6 +1315,8 @@ body {
 
   /* ---------------- rsvp ---------------- */
   var segBtns = Array.prototype.slice.call(document.querySelectorAll('.seg-btn'));
+  var form = document.getElementById('rsvpForm');
+  var note = document.getElementById('rsvpNote2');
   var attend = 'نعم، هحضر';
   segBtns.forEach(function (b) {
     b.addEventListener('click', function () {
@@ -1375,9 +1333,6 @@ body {
   if (plus) plus.addEventListener('click', function () { guests = Math.min(10, guests + 1); paintGuests(); });
   if (minus) minus.addEventListener('click', function () { guests = Math.max(0, guests - 1); paintGuests(); });
   paintGuests();
-
-  var form = document.getElementById('rsvpForm');
-  var note = document.getElementById('rsvpNote2');
 
   function sendRsvp(payload) {
     if (!CONFIG.formAction) return Promise.reject(new Error('unconfigured'));
